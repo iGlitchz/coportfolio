@@ -52,7 +52,7 @@
 .showcase-label {
   margin: 0;
   color: var(--accent);
-  font: .875rem/1.45 var(--mono);
+  font: var(--text-small)/1.45 var(--mono);
   letter-spacing: .075em;
   text-transform: uppercase;
 }
@@ -82,7 +82,7 @@
   max-width: 47ch;
   margin: .8rem auto 0;
   color: var(--ink-soft);
-  font-size: clamp(1rem, 1.5vw, 1.16rem);
+  font-size: clamp(var(--text-body), 1.6vw, 1.32rem);
 }
 
 .showcase-hero-art {
@@ -182,8 +182,8 @@
   text-wrap: balance;
 }
 
-.study-credit { color: var(--ink-soft); font: .875rem/1.45 var(--mono); }
-.study-findings { max-width: 68ch; margin: 1rem 0 0; font-size: clamp(1rem, 1.35vw, 1.2rem); }
+.study-credit { color: var(--ink-soft); font: var(--text-small)/1.45 var(--mono); }
+.study-findings { max-width: 68ch; margin: 1rem 0 0; font-size: clamp(var(--text-body), 1.5vw, 1.35rem); }
 .study-heading .related { margin-top: .9rem; }
 
 .soma-study-page .showcase-section:not(.study-heading) { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
@@ -207,7 +207,7 @@
   padding: .3rem .65rem;
   color: var(--ink-soft);
   text-decoration: none;
-  font-size: .875rem;
+  font-size: var(--text-nav);
 }
 
 .showcase-chapters a:hover { color: var(--accent); }
@@ -233,11 +233,11 @@
   max-width: 63ch;
   margin: 0;
   color: var(--ink-soft);
-  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  font-size: clamp(var(--text-body), 1.5vw, 1.35rem);
 }
 
 .showcase-copy .showcase-note { padding-left: .8rem; border-left: 1px solid var(--accent); }
-.showcase-copy > p + p.showcase-note { margin-top: .9rem; font-size: .95rem; }
+.showcase-copy > p + p.showcase-note { margin-top: .9rem; font-size: 1.0625rem; }
 .showcase-copy .related { margin-top: 1.25rem; }
 
 .showcase .project-media :is(img, video) {
@@ -262,7 +262,7 @@
 }
 
 .showcase-steps li { padding-top: .85rem; border-top: 1px solid var(--rule); }
-.showcase-steps h3 { margin: 0 0 .3rem; font-weight: 600; font-size: 1.1rem; }
+.showcase-steps h3 { margin: 0 0 .3rem; font-weight: 600; font-size: 1.25rem; }
 .showcase-steps p { margin: 0; color: var(--ink-soft); }
 .showcase-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .showcase-gallery > :only-child { grid-column: 1 / -1; }
@@ -297,7 +297,7 @@
   left: 59%;
   padding-left: 1rem;
   color: var(--accent);
-  font: .875rem/1.3 var(--mono);
+  font: var(--text-small)/1.3 var(--mono);
 }
 
 .diagram-marker::before {
@@ -361,7 +361,7 @@
 
 .signal-options input:checked + span { border-color: var(--accent); }
 .signal-options input:focus-visible + span { outline: 2px dashed var(--accent); outline-offset: 2px; }
-.signal-options small { color: var(--ink-soft); font-size: .875rem; }
+.signal-options small { color: var(--ink-soft); font-size: var(--text-small); }
 
 @media (max-width: 700px) {
   .showcase-content.is-split, .showcase-gallery, .showcase-steps { grid-template-columns: 1fr; }
