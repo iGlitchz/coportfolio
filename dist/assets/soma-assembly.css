@@ -1,0 +1,44 @@
+.assembly-plates { margin: clamp(2rem, 5vw, 5rem) 0 0; }
+.assembly-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #3b3532; }
+.assembly-toolbar h3 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.6rem); font-weight: 500; letter-spacing: -.04em; }
+.assembly-plate { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(12rem, 1fr); align-items: center; gap: clamp(1.25rem, 3vw, 3.2rem); padding-block: clamp(1.4rem, 3.25vw, 3.5rem); border-bottom: 1px solid #3b3532; }
+.assembly-plate + .assembly-plate { grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.3fr); }
+.assembly-plate + .assembly-plate .assembly-art { grid-column: 2; grid-row: 1; }
+.assembly-plate + .assembly-plate .assembly-labels { grid-column: 1; grid-row: 1; }
+.assembly-art { position: relative; margin: 0; min-width: 0; background: radial-gradient(ellipse at 53% 36%, #302d2c, #181719 64%, #101012); }
+.assembly-art .image-preview img { width: 100%; height: auto; max-height: none; border: 0; background: transparent; }
+.assembly-plate + .assembly-plate .assembly-art { background: radial-gradient(ellipse at 48% 30%, #322822, #1a191b 62%, #101012); }
+.assembly-leaders { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #ecb09a; stroke-width: 1; opacity: .74; pointer-events: none; }
+.assembly-anchor { position: absolute; top: var(--pin-y); left: var(--pin-x); width: .3rem; height: .3rem; transform: translate(-50%, -50%); background: #ffc5a9; box-shadow: 0 0 0 1px #1b1010; pointer-events: none; }
+.assembly-pin { position: absolute; top: var(--pin-y); display: flex; align-items: center; gap: .27rem; max-width: 25%; padding: .25rem .37rem; color: #fff0e8; background: #1d1514f2; border: 1px solid #976c5f; transform: translateY(-50%); pointer-events: none; font: 550 clamp(.51rem, .86vw, .82rem)/1.05 system-ui, sans-serif; }
+.assembly-pin.is-left { left: 1.5%; }
+.assembly-pin.is-right { right: 1.5%; }
+.assembly-pin b { color: #ffb092; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.assembly-labels h4 { margin: 0; font: 600 clamp(1.9rem, 3.9vw, 4.1rem)/.98 Arial, sans-serif; letter-spacing: -.065em; }
+.assembly-labels > p { margin: .55rem 0 1.7rem; font-size: clamp(1rem, 1.65vw, 1.4rem); color: #d6b5a5; }
+.assembly-labels ol { margin: 0; padding: 0; list-style: none; }
+.assembly-labels li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); column-gap: .65rem; padding: .53rem 0; border-top: 1px solid #4b3c36; color: #eadad4; font-size: clamp(.89rem, 1.1vw, 1.02rem); line-height: 1.36; }
+.assembly-labels li span { color: #ffb496; font: .85rem/1.5 var(--mono); }
+.assembly-lens { position: fixed; z-index: 150; pointer-events: none; overflow: hidden; width: clamp(124px, 15vw, 230px); aspect-ratio: 1; transform: translate(-50%, -50%); opacity: 0; border: 2px solid #ffe9df; box-shadow: 0 0 0 3px #08060599, 0 9px 29px #000a; background: #171415; transition: opacity .12s ease; }
+.assembly-lens .assembly-art { transform-origin: left top; }
+.assembly-lens.is-visible { opacity: 1; }
+.assembly-art.is-magnified, .assembly-art.is-magnified * { cursor: none !important; }
+.component-overview.is-split { align-items: start; }
+.component-overview p { margin-top: 0; }
+.component-overview .project-media { margin: 0; padding: 0; }
+.component-overview .project-media img { display: block; width: 100%; object-fit: contain; }
+.component-details { margin-top: 1.15rem; border-top: 1px solid #4e3b34; }
+.component-details summary { padding: .85rem 0; color: #f4c9b8; cursor: pointer; }
+.component-details .component-list > div { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+.rocking-diagram { background: #17151a; }
+.rocking-bed { display: flex; justify-content: center; align-items: center; gap: clamp(.9rem, 4vw, 2.4rem); padding: 1.35rem; color: #ffbda2; font-size: clamp(1.35rem, 3.4vw, 3.15rem); }
+.rocking-mattress { width: clamp(3.1rem, 6vw, 5rem); aspect-ratio: 3/4; padding: .45rem; border: 1px solid #dfa08b; background: #59433d; }
+.rocking-mattress > div { height: 29%; border: 1px solid #efc1ae; background: #897067; }
+.rocking-diagram figcaption { padding: 0 .8rem .8rem; text-align: center; }
+@media (max-width: 760px) {
+  .assembly-plate, .assembly-plate + .assembly-plate { grid-template-columns: minmax(0, 1fr); }
+  .assembly-plate + .assembly-plate :is(.assembly-art, .assembly-labels) { grid-area: auto; }
+  .assembly-labels > p { margin-bottom: 1rem; }
+  .assembly-labels ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) { .assembly-lens { transition: none; } }

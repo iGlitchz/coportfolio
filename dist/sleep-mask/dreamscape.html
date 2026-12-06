@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An immersive gallery for the SOMA sleep mask.">
+  <meta name="theme-color" content="#000000">
+  <title>SOMA Dreamscape · Carlos Ocasio</title>
+  <link rel="stylesheet" href="../assets/site.css">
+
+  <link rel="stylesheet" href="../assets/refinements.css?v=4">
+  <link rel="stylesheet" href="../assets/dreamscape.css?v=4">
+  <script src="../assets/dreamscape.js?v=5" defer></script>
+</head>
+<body class="immersive-page dream-page">
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="frame">
+
+    <main class="immersive" id="content" tabindex="-1">
+    <div class="dream-corner">
+      <button class="dream-sound" type="button" data-dream-sound aria-label="Play music" title="Play music"><span></span><span></span><span></span><span></span></button>
+      <a class="dream-exit" href="./index.html#dreamscape" aria-label="Back to SOMA" title="Back to SOMA">×</a>
+    </div>
+    <audio src="../assets/soma-dreamscape.mp3" preload="auto" loop data-dream-audio></audio>
+    <div class="dream-loading" data-dream-loading>
+      <canvas width="1100" height="480" aria-hidden="true"></canvas>
+      <h1>SOMA<span>DREAMSCAPE</span></h1>
+      <canvas class="dream-progress-art" data-dream-progress width="600" height="168" aria-hidden="true"></canvas>
+      <progress aria-label="Entering SOMA Dreamscape" max="100" value="0"></progress>
+    </div>
+    <div class="dream-stage" data-dream-stage role="region" aria-label="SOMA image globe" aria-describedby="dream-help" tabindex="0" inert>
+      <p id="dream-help" class="sr-only">Drag or use the arrow keys to spin. Hover steadily, click, tap, or focus an image to enlarge it.</p>
+      <canvas data-dream-field aria-hidden="true"></canvas>
+      <div class="dream-space"><button type="button" class="dream-tile" aria-label="A bedroom beneath still dark water" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-submerged-room.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="An oscilloscope signal forming a flower" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-signal-bloom.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="SOMA sleep mask at an angle" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/soma-s1-isometric.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A glowing tree suspended upside down" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-night-orchard.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A door opening onto the ocean moon" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-moon-door.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A staircase ending in the clouds" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-suspended-stair.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="Black dunes traced with blue threads" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-dunes.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="SOMA sleep mask from the front" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/soma-s1-head-on.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A swimming pool above a bedroom" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-pool.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A red telephone on a foggy beach" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-telephone.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A ribbon suspended over a mirror" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-ribbon.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="The inside of the SOMA sleep mask" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/soma-s1-eye-wells.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A white room inside a moon crater" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-crater.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A staircase submerged in fog" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-fog.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="Soft pink waves on a green screen" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-interference.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A night sky from a sleeping train" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-train.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="SOMA sleep mask in profile" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/soma-s1-profile.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="An eclipse framed by dark branches" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-eclipse.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A silk curtain floating in a moonlit room" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-silk-curtain.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A lamp in a foggy forest" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-forest-lamp.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A glasslike wave rising under the moon" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-glass-wave.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A bedroom inside a snow globe" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-snow-bedroom.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A silver key suspended above a mirror" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-floating-key.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A floating pillow reflected in a lake" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-lake-pillow.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="Small amber lights winding through dark hills" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-amber-trail.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A glowing door in lilac mist" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-lilac-door.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="Dewdrops suspended above deep blue fabric" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-blue-dewdrops.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A bedroom beneath still dark water" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-submerged-room.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="An oscilloscope signal forming a flower" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-signal-bloom.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="SOMA sleep mask at an angle" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/soma-s1-isometric.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A glowing tree suspended upside down" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-night-orchard.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A door opening onto the ocean moon" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-moon-door.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A staircase ending in the clouds" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-suspended-stair.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="Black dunes traced with blue threads" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-dunes.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="SOMA sleep mask from the front" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/soma-s1-head-on.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A swimming pool above a bedroom" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-pool.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A red telephone on a foggy beach" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-telephone.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A ribbon suspended over a mirror" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-ribbon.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="The inside of the SOMA sleep mask" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/soma-s1-eye-wells.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A white room inside a moon crater" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-crater.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A staircase submerged in fog" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-fog.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="Soft pink waves on a green screen" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-interference.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A night sky from a sleeping train" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-train.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="SOMA sleep mask in profile" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/soma-s1-profile.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="An eclipse framed by dark branches" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-eclipse.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A silk curtain floating in a moonlit room" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-silk-curtain.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A lamp in a foggy forest" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-forest-lamp.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A glasslike wave rising under the moon" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-glass-wave.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A bedroom inside a snow globe" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-snow-bedroom.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A silver key suspended above a mirror" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-floating-key.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A floating pillow reflected in a lake" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-lake-pillow.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="Small amber lights winding through dark hills" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-amber-trail.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A glowing door in lilac mist" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-lilac-door.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="Dewdrops suspended above deep blue fabric" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-blue-dewdrops.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A bedroom beneath still dark water" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-submerged-room.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="An oscilloscope signal forming a flower" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-signal-bloom.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="SOMA sleep mask at an angle" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/soma-s1-isometric.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A glowing tree suspended upside down" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-night-orchard.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A door opening onto the ocean moon" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-moon-door.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A staircase ending in the clouds" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-suspended-stair.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="Black dunes traced with blue threads" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-dunes.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="SOMA sleep mask from the front" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/soma-s1-head-on.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A swimming pool above a bedroom" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-pool.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A red telephone on a foggy beach" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-telephone.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A ribbon suspended over a mirror" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-ribbon.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="The inside of the SOMA sleep mask" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/soma-s1-eye-wells.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A white room inside a moon crater" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-crater.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A staircase submerged in fog" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-fog.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="Soft pink waves on a green screen" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-interference.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A night sky from a sleeping train" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-train.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="SOMA sleep mask in profile" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/soma-s1-profile.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="An eclipse framed by dark branches" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-eclipse.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A silk curtain floating in a moonlit room" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-silk-curtain.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A lamp in a foggy forest" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-forest-lamp.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A glasslike wave rising under the moon" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-glass-wave.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A bedroom inside a snow globe" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-snow-bedroom.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A silver key suspended above a mirror" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-floating-key.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A floating pillow reflected in a lake" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-lake-pillow.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="Small amber lights winding through dark hills" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-amber-trail.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A glowing door in lilac mist" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-lilac-door.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="Dewdrops suspended above deep blue fabric" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-blue-dewdrops.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A bedroom beneath still dark water" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-submerged-room.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="An oscilloscope signal forming a flower" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-signal-bloom.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="SOMA sleep mask at an angle" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/soma-s1-isometric.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A glowing tree suspended upside down" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-night-orchard.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A door opening onto the ocean moon" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-moon-door.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A staircase ending in the clouds" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-suspended-stair.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="Black dunes traced with blue threads" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-dunes.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="SOMA sleep mask from the front" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/soma-s1-head-on.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A swimming pool above a bedroom" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-pool.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A red telephone on a foggy beach" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-telephone.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A ribbon suspended over a mirror" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-ribbon.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="The inside of the SOMA sleep mask" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/soma-s1-eye-wells.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A white room inside a moon crater" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-crater.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A staircase submerged in fog" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-fog.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="Soft pink waves on a green screen" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-interference.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A night sky from a sleeping train" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-train.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="SOMA sleep mask in profile" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/soma-s1-profile.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="An eclipse framed by dark branches" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-eclipse.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A silk curtain floating in a moonlit room" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-silk-curtain.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A lamp in a foggy forest" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-forest-lamp.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A glasslike wave rising under the moon" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-glass-wave.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A bedroom inside a snow globe" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-snow-bedroom.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A silver key suspended above a mirror" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-floating-key.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A floating pillow reflected in a lake" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-lake-pillow.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="Small amber lights winding through dark hills" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-amber-trail.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="A glowing door in lilac mist" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-lilac-door.webp" alt="" draggable="false" decoding="async"></span>
+</button><button type="button" class="dream-tile" aria-label="Dewdrops suspended above deep blue fabric" aria-pressed="false" tabindex="-1">
+  <span><img src="../assets/dream-blue-dewdrops.webp" alt="" draggable="false" decoding="async"></span>
+</button></div>
+    </div>
+    <p class="dream-thought">An ethereal space for rest.</p>
+  </main>
+  </div>
+</body>
+</html>
