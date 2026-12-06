@@ -1,65 +1,108 @@
 const somaPlates = document.querySelector('[data-soma-magnifier]');
 
-if (somaPlates && matchMedia('(any-pointer: fine)').matches) {
-  const plates = [...somaPlates.querySelectorAll('[data-assembly-art]')];
+if (somaPlates) {
   const lens = document.createElement('div');
+  const view = document.createElement('div');
   lens.className = 'assembly-lens';
+  view.className = 'assembly-lens-view';
   lens.setAttribute('aria-hidden', 'true');
   lens.inert = true;
+  lens.append(view);
   document.body.append(lens);
 
   const scale = 2.4;
-  let plate;
-  let image;
-  let point;
+  let active;
   let frame;
 
-  function hide() {
-    plate?.classList.remove('is-magnified');
+  function drop() {
+    active?.button.setAttribute('aria-pressed', 'false');
+    active = undefined;
     lens.classList.remove('is-visible');
   }
 
   function paint() {
     frame = undefined;
-    const next = point && !document.querySelector('dialog[open]') && plates.find(candidate => {
-      const rect = candidate.querySelector('img').getBoundingClientRect();
-      return point.x >= rect.left && point.x <= rect.right && point.y >= rect.top && point.y <= rect.bottom;
-    });
-    if (!next) {
-      hide();
+    if (!active) return;
+    const {art, image, point} = active;
+    const rect = art.getBoundingClientRect();
+    if (rect.bottom <= 0 || rect.top >= innerHeight) {
+      drop();
       return;
     }
-    const rect = next.getBoundingClientRect();
-    if (plate !== next) {
-      hide();
-      plate = next;
-      image = next.cloneNode(true);
-      image.removeAttribute('data-assembly-art');
-      lens.replaceChildren(image);
-    }
+    const x = Math.max(rect.left, Math.min(rect.right, point.x));
+    const y = Math.max(rect.top, Math.min(rect.bottom, point.y));
+    const center = view.clientWidth / 2;
     image.style.width = rect.width + 'px';
-    const center = lens.clientWidth / 2;
-    image.style.transform = `translate(${center - (point.x - rect.left) * scale}px, ${center - (point.y - rect.top) * scale}px) scale(${scale})`;
-    lens.style.left = point.x + 'px';
-    lens.style.top = point.y + 'px';
+    image.style.transform = 'translate(' + (center - (x - rect.left) * scale) + 'px, ' +
+      (center - (y - rect.top) * scale) + 'px) scale(' + scale + ')';
+    lens.style.left = x + 'px';
+    lens.style.top = y + 'px';
     lens.classList.add('is-visible');
-    plate.classList.add('is-magnified');
   }
 
   function schedule() {
     frame ??= requestAnimationFrame(paint);
   }
 
-  for (const art of plates) {
-    art.addEventListener('pointermove', event => {
-      if (event.pointerType === 'touch') return;
-      point = { x: event.clientX, y: event.clientY };
-      schedule();
-    }, { passive: true });
-    art.addEventListener('pointerleave', () => { point = undefined; hide(); });
-    art.addEventListener('click', hide);
+  function pickUp(art, button, point, pointerId) {
+    drop();
+    const image = art.cloneNode(true);
+    image.removeAttribute('data-assembly-art');
+    image.querySelector('.assembly-loupe').remove();
+    view.replaceChildren(image);
+    active = {art, button, image, point, pointerId};
+    button.setAttribute('aria-pressed', 'true');
+    schedule();
   }
-  window.addEventListener('scroll', () => { if (point) schedule(); }, { passive: true });
-  window.addEventListener('resize', () => { if (point) schedule(); });
-  window.addEventListener('blur', () => { point = undefined; hide(); });
+
+  for (const art of somaPlates.querySelectorAll('[data-assembly-art]')) {
+    const button = art.querySelector('.assembly-loupe');
+    if (!button) continue;
+    button.hidden = false;
+    button.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      button.setPointerCapture(event.pointerId);
+      pickUp(art, button, {x:event.clientX, y:event.clientY}, event.pointerId);
+    });
+    button.addEventListener('pointermove', event => {
+      if (active?.button !== button || active.pointerId !== event.pointerId) return;
+      active.point = {x:event.clientX, y:event.clientY};
+      schedule();
+    });
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      button.addEventListener(type, event => {
+        if (active?.button === button && active.pointerId === event.pointerId) drop();
+      });
+    }
+    button.addEventListener('click', event => {
+      if (event.detail) return;
+      if (active?.button === button) {
+        drop();
+        return;
+      }
+      const rect = art.getBoundingClientRect();
+      pickUp(art, button, {x:rect.left + rect.width / 2, y:rect.top + rect.height / 2});
+    });
+    button.addEventListener('keydown', event => {
+      if (active?.button !== button) return;
+      if (event.key === 'Escape') {
+        drop();
+        return;
+      }
+      const movement = {ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1]}[event.key];
+      if (!movement) return;
+      event.preventDefault();
+      const rect = art.getBoundingClientRect();
+      active.point.x = Math.max(rect.left, Math.min(rect.right, active.point.x + movement[0] * 30));
+      active.point.y = Math.max(rect.top, Math.min(rect.bottom, active.point.y + movement[1] * 30));
+      schedule();
+    });
+    button.addEventListener('blur', () => {
+      if (active?.button === button) drop();
+    });
+  }
+
+  window.addEventListener('scroll', () => { if (active) schedule(); }, { passive: true });
+  window.addEventListener('resize', () => { if (active) schedule(); });
+  window.addEventListener('blur', drop);
 }

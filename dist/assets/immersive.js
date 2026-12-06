@@ -35,8 +35,6 @@ if (context) {
     pepper: new Path2D('M-10-10Q-6-8-7-3T-10 6M-2-12Q3-10 3-6T8-1M-5 0Q0-2 3 3T2 11M8 3Q6 6 9 10'),
     salt: new Path2D('M-10-12L-3-4L3-15M-3-4L15-8M-3-4L1 4L-4 11M1 4L17 4M1 4L8 14'),
   };
-  // Radial bounds of the vector artwork in its 42-unit canvas, including the outline.
-  const artExtent = { flake: 19.2, rock: 20.3, seed: 18.4, round: 18.8, root: 19.5, leaf: 20.7, pepper: 21, salt: 18.5 };
   const spritePixels = 104;
   const orientations = 12;
   const palettes = tubes.map(tube => {
@@ -46,12 +44,8 @@ if (context) {
   const grains = [];
   const jets = [];
   const sprites = new Map();
-  const cellSize = 64;
-  const largestGrainSize = 23.5;
-  const largestRadius = largestGrainSize * 2.45 * Math.max(...Object.values(artExtent)) / 42 + .9;
-  const nextInCell = new Int16Array(500);
-  const previousInCell = new Int16Array(nextInCell.length);
-  const cellForGrain = new Int16Array(nextInCell.length);
+  const cellSize = 52;
+  const neighbors = new Int16Array(500);
   let cells = new Int16Array(0);
   let columns = 0;
   let rows = 0;
@@ -62,7 +56,6 @@ if (context) {
   let frame = 0;
   let last = 0;
   let lag = 0;
-  let reversePass = false;
   let settleBy = 0;
   let pointer;
   let lastStir = 0;
@@ -90,13 +83,13 @@ if (context) {
     cells = new Int16Array(columns * rows);
     limit = Math.round(clamp(width * .26, 135, 390));
     if (grains.length > limit) grains.splice(0, grains.length - limit);
-    if (previousWidth > 0 && (previousWidth !== width || previousFloor !== floor)) {
+    if (previousWidth > 0) {
       jets.length = 0;
-      const existing = grains.splice(0);
-      for (const grain of existing) {
-        placeAfterResize(grain, grain.x * width / previousWidth, grain.y + floor - previousFloor);
+      for (const grain of grains) {
+        grain.x *= width / previousWidth;
+        grain.y += floor - previousFloor;
+        contain(grain);
       }
-      if (grains.length) wake(1200);
     }
     draw();
   }
@@ -125,7 +118,6 @@ if (context) {
     paint.fillStyle = light;
     paint.strokeStyle = shadow;
     paint.lineWidth = .7;
-    paint.lineJoin = 'round';
     paint.fill(contour);
     paint.stroke(contour);
     paint.clip(contour);
@@ -157,178 +149,85 @@ if (context) {
     context.rect(0, 0, width, floor);
     context.clip();
     for (const grain of grains) {
-      const size = grain.artSize;
+      const size = grain.radius * 2.45;
       context.drawImage(spriteFor(grain), grain.x - size / 2, grain.y - size / 2, size, size);
     }
     context.restore();
   }
 
-  function centerCell(grain) {
-    const x = clamp(Math.floor(grain.x / cellSize), 0, columns - 1);
-    const y = clamp(Math.floor(grain.y / cellSize), 0, rows - 1);
-    return y * columns + x;
-  }
-
-  function link(index, cell) {
-    const head = cells[cell];
-    cellForGrain[index] = cell;
-    nextInCell[index] = head;
-    previousInCell[index] = -1;
-    if (head !== -1) previousInCell[head] = index;
-    cells[cell] = index;
-  }
-
-  function reindex(index) {
-    const cell = centerCell(grains[index]);
-    if (cell === cellForGrain[index]) return;
-    const previous = previousInCell[index];
-    const next = nextInCell[index];
-    if (previous === -1) cells[cellForGrain[index]] = next;
-    else nextInCell[previous] = next;
-    if (next !== -1) previousInCell[next] = previous;
-    link(index, cell);
-  }
-
-  function rebuildCells() {
-    cells.fill(-1);
-    for (let i = 0; i < grains.length; i++) link(i, centerCell(grains[i]));
-  }
-
-  function hitWalls(grain) {
+  function contain(grain) {
     const { radius } = grain;
-    if ((grain.x <= radius && grain.vx < 0) || (grain.x >= width - radius && grain.vx > 0)) {
-      grain.vx *= -.35;
+    if (grain.x < radius || grain.x > width - radius) {
+      if ((grain.x < radius && grain.vx < 0) || (grain.x > width - radius && grain.vx > 0)) grain.vx *= -.35;
+      grain.x = clamp(grain.x, radius, width - radius);
     }
-    if (grain.y >= floor - radius && grain.vy > 0) {
-      grain.vy = grain.vy > 1.4 ? grain.vy * -.28 : 0;
+    if (grain.y > floor - radius) {
+      grain.y = floor - radius;
+      if (grain.vy > 0) grain.vy = grain.vy > 1.4 ? grain.vy * -.28 : 0;
       grain.vx *= .86;
       grain.spin *= .84;
-    } else if (grain.y <= radius && grain.vy < 0) {
-      grain.vy *= -.35;
+    } else if (grain.y < radius) {
+      grain.y = radius;
+      if (grain.vy < 0) grain.vy *= -.35;
     }
   }
 
-  function firstContact(index, dx, dy, lengthSquared) {
-    const grain = grains[index];
-    const reach = grain.radius + largestRadius;
-    const left = Math.max(0, Math.floor((grain.x + Math.min(0, dx) - reach) / cellSize));
-    const right = Math.min(columns - 1, Math.floor((grain.x + Math.max(0, dx) + reach) / cellSize));
-    const top = Math.max(0, Math.floor((grain.y + Math.min(0, dy) - reach) / cellSize));
-    const bottom = Math.min(rows - 1, Math.floor((grain.y + Math.max(0, dy) + reach) / cellSize));
-    let contact;
-    let time = 1;
-    for (let row = top; row <= bottom; row++) {
-      for (let column = left; column <= right; column++) {
-        for (let other = cells[row * columns + column]; other !== -1; other = nextInCell[other]) {
-          if (other === index) continue;
-          const candidate = grains[other];
-          const x = candidate.x - grain.x;
-          const y = candidate.y - grain.y;
-          const toward = x * dx + y * dy;
-          if (toward <= 0) continue;
-          const distance = grain.radius + candidate.radius;
-          const gap = Math.max(0, x * x + y * y - distance * distance);
-          if (gap > toward * 2 * time) continue;
-          const discriminant = toward * toward - lengthSquared * gap;
-          if (discriminant < 0) continue;
-          // Stop at the first point on the movement path where the two circles touch.
-          const candidateTime = gap / (toward + Math.sqrt(discriminant));
-          if (candidateTime >= time) continue;
-          time = candidateTime;
-          contact = candidate;
+  function collide(a, b) {
+    const dx = a.x - b.x;
+    const dy = a.y - b.y;
+    const spacing = a.radius + b.radius;
+    const squared = dx * dx + dy * dy;
+    if (squared >= spacing * spacing) return;
+    const distance = Math.sqrt(squared);
+    const nx = distance > .001 ? dx / distance : 1;
+    const ny = distance > .001 ? dy / distance : 0;
+    const inverseA = 1 / (a.radius * a.radius);
+    const inverseB = 1 / (b.radius * b.radius);
+    const weight = inverseA / (inverseA + inverseB);
+    const offset = Math.max(0, spacing - distance - .35) * .84;
+    a.x += nx * offset * weight;
+    a.y += ny * offset * weight;
+    b.x -= nx * offset * (1 - weight);
+    b.y -= ny * offset * (1 - weight);
+    const closing = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
+    if (closing < 0) {
+      const impulse = closing * (closing < -3.5 ? 1.18 : 1);
+      a.vx -= nx * impulse * weight;
+      a.vy -= ny * impulse * weight;
+      b.vx += nx * impulse * (1 - weight);
+      b.vy += ny * impulse * (1 - weight);
+    }
+  }
+
+  function solveContacts() {
+    cells.fill(-1);
+    for (let index = 0; index < grains.length; index++) {
+      const grain = grains[index];
+      const cx = clamp(Math.floor(grain.x / cellSize), 0, columns - 1);
+      const cy = clamp(Math.floor(grain.y / cellSize), 0, rows - 1);
+      for (let y = Math.max(0, cy - 1); y <= Math.min(rows - 1, cy + 1); y++) {
+        const row = y * columns;
+        for (let x = Math.max(0, cx - 1); x <= Math.min(columns - 1, cx + 1); x++) {
+          for (let other = cells[row + x]; other !== -1; other = neighbors[other]) collide(grain, grains[other]);
         }
       }
-    }
-    return contact && { contact, time };
-  }
-
-  function travel(index, proposedX, proposedY, maySlide) {
-    const grain = grains[index];
-    const dx = clamp(grain.x + proposedX, grain.radius, width - grain.radius) - grain.x;
-    const dy = clamp(grain.y + proposedY, grain.radius, floor - grain.radius) - grain.y;
-    const lengthSquared = dx * dx + dy * dy;
-    if (lengthSquared < 1e-8) return;
-    const hit = firstContact(index, dx, dy, lengthSquared);
-    const fraction = hit ? Math.max(0, hit.time - .03 / Math.sqrt(lengthSquared)) : 1;
-    grain.x += dx * fraction;
-    grain.y += dy * fraction;
-    reindex(index);
-    if (!hit) return;
-
-    const other = hit.contact;
-    const spacing = Math.hypot(grain.x - other.x, grain.y - other.y);
-    const nx = (grain.x - other.x) / spacing;
-    const ny = (grain.y - other.y) / spacing;
-    const closing = (grain.vx - other.vx) * nx + (grain.vy - other.vy) * ny;
-    if (closing < 0) {
-      const impulse = closing * (closing < -3.5 ? 1.12 : 1);
-      const weight = grain.inverseMass / (grain.inverseMass + other.inverseMass);
-      grain.vx -= nx * impulse * weight;
-      grain.vy -= ny * impulse * weight;
-      other.vx += nx * impulse * (1 - weight);
-      other.vy += ny * impulse * (1 - weight);
-    }
-    if (maySlide) {
-      const toward = Math.min(0, dx * nx + dy * ny);
-      const remaining = 1 - fraction;
-      travel(index, (dx - toward * nx) * remaining, (dy - toward * ny) * remaining, false);
-    }
-  }
-
-  function positionIsClear(x, y, radius) {
-    for (const grain of grains) {
-      const dx = grain.x - x;
-      const dy = grain.y - y;
-      const space = grain.radius + radius;
-      if (dx * dx + dy * dy < space * space) return false;
-    }
-    return true;
-  }
-
-  function placeAfterResize(grain, targetX, targetY) {
-    const { radius } = grain;
-    for (let ring = 0; ring <= 6; ring++) {
-      const spokes = ring ? 8 : 1;
-      for (let point = 0; point < spokes; point++) {
-        const angle = point * Math.PI / 4;
-        const x = clamp(targetX + Math.cos(angle) * radius * ring, radius, width - radius);
-        const y = clamp(targetY + Math.sin(angle) * radius * ring, radius, floor - radius);
-        if (!positionIsClear(x, y, radius)) continue;
-        grain.x = x;
-        grain.y = y;
-        grains.push(grain);
-        return;
-      }
+      const key = cy * columns + cx;
+      neighbors[index] = cells[key];
+      cells[key] = index;
+      contain(grain);
     }
   }
 
   function emit(jet) {
-    const size = width < 660 ? 10.5 + Math.random() * 8.5 : 14 + Math.random() * (largestGrainSize - 14);
-    const artSize = size * 2.45;
-    const artRadius = artSize * artExtent[shapes[jet.index]] / 42;
-    const radius = artRadius + .9;
-    const y = floor - radius - 2;
-    let x;
-    for (let attempt = 0; attempt < 3; attempt++) {
-      const candidate = clamp(jet.x + (Math.random() - .5) * jet.spread, radius, width - radius);
-      if (positionIsClear(candidate, y, radius)) {
-        x = candidate;
-        break;
-      }
-    }
-    if (x === undefined) {
-      if (++jet.blocked >= 36) jet.remaining = 0;
-      return;
-    }
+    const radius = width < 660 ? 10.5 + Math.random() * 8.5 : 14 + Math.random() * 9.5;
     if (grains.length >= limit) grains.shift();
     grains.push({
-      index: jet.index, radius, artSize, artRadius, inverseMass: 1 / (radius * radius),
-      x, y, angle: Math.random() * Math.PI * 2,
+      index: jet.index, radius, x: jet.x + (Math.random() - .5) * jet.spread,
+      y: floor - radius - 2, angle: Math.random() * Math.PI * 2,
       vx: (Math.random() - .5) * 21,
       vy: -(13 + Math.random() * 18) * Math.sqrt(clamp(floor / 550, .42, 1.4)),
       spin: (Math.random() - .5) * .24,
     });
-    jet.blocked = 0;
     jet.remaining--;
   }
 
@@ -339,21 +238,18 @@ if (context) {
     for (let i = jets.length - 1; i >= 0; i--) {
       if (!jets[i].remaining) jets.splice(i, 1);
     }
-    rebuildCells();
     for (let pass = 0; pass < 2; pass++) {
       for (const grain of grains) {
         grain.vy += .35;
+        grain.x += grain.vx * .5;
+        grain.y += grain.vy * .5;
         grain.vx *= .992;
         grain.angle += grain.spin * .5;
         grain.spin *= .992;
+        contain(grain);
       }
-      for (let i = 0; i < grains.length; i++) {
-        const index = reversePass ? grains.length - 1 - i : i;
-        const grain = grains[index];
-        travel(index, grain.vx * .5, grain.vy * .5, true);
-        hitWalls(grain);
-      }
-      reversePass = !reversePass;
+      solveContacts();
+      solveContacts();
     }
   }
 
@@ -450,8 +346,7 @@ if (context) {
     if (queued) {
       queued.x = x;
       queued.remaining = Math.min(remaining + 6, queued.remaining + 9);
-      queued.blocked = 0;
-    } else jets.push({ index, x, spread, remaining, blocked: 0 });
+    } else jets.push({ index, x, spread, remaining });
     if (reduced.matches) {
       for (let step = 0; step < 145; step++) advanceStep();
       draw();

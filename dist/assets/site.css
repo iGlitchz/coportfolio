@@ -181,12 +181,12 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 .home { padding: clamp(3rem, 8vw, 8rem) 0 3rem; }
 
 .home h1 {
-  max-width: 25ch;
+  max-width: 23ch;
   margin: 0 0 clamp(2.25rem, 5vw, 4.5rem);
-  font-size: clamp(2.25rem, 5.1vw, 5.15rem);
+  font-size: clamp(2.15rem, 5vw, 5.05rem);
   font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: .005em;
+  line-height: 1.03;
+  letter-spacing: -.015em;
   text-wrap: pretty;
 }
 

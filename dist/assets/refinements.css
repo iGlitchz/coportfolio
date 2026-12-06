@@ -69,11 +69,13 @@
 .myspice-wordmark svg { width: .54em; height: .54em; fill: none; stroke: #ed6b22; stroke-width: 2.5; }
 .myspice .showcase-summary { max-width: none; margin-top: .3rem; }
 .myspice-film { width: 100%; height: clamp(340px, calc(100svh - 15rem), 650px); }
-.showcase-hero-art.soma-turntable { width: min(100%, 91rem); margin: clamp(-4.2rem,-4.5vw,-1.4rem) auto 0; }
+.showcase-hero-art.soma-turntable { width: min(100%, 91rem); margin: clamp(.4rem, 1.2vw, 1.4rem) auto 0; }
 .showcase-hero-art .turntable-stage img { max-height: min(63vw, 44rem); }
 .sleep-mask .revised-hero h1 { text-shadow: 0 .1em .11em #000b; }
 .showcase-hero .hero-after { padding-bottom: 1.45rem; }
 .full-section-note { max-width: 70ch; line-height: 1.65; color: var(--ink-soft); }
+.sleep-mask #design .showcase-content { align-items: start; }
+.sleep-mask #design .showcase-copy p + p { margin-top: 1rem; }
 .sleep-mask #design .project-media { background: transparent; border: 0; }
 .showcase-gallery { grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; }
 .showcase-gallery .project-media img { width: 100%; object-fit: cover; }

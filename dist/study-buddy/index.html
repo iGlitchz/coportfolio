@@ -9,10 +9,10 @@
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="../assets/showcase.css">
   <link rel="stylesheet" href="../assets/experience.css?v=2">
-  <script src="../assets/experience.js?v=4" defer></script>
+  <script src="../assets/experience.js?v=6" defer></script>
   <link rel="stylesheet" href="../assets/refinements.css?v=6">
-  <link rel="stylesheet" href="../assets/gallery.css?v=5">
-  <script src="../assets/gallery.js?v=4" defer></script>
+  <link rel="stylesheet" href="../assets/gallery.css?v=6">
+  <script src="../assets/gallery.js?v=5" defer></script>
 
   <script src="../assets/image-viewer.js" defer></script>
 </head>
@@ -395,9 +395,13 @@
             <path d="M.024 .368C.024 .175 .17 .018 .35 .018C.48 .018 .58 .072 .628 .147H.866C.92 .147 .953 .181 .953 .232V.869C.953 .923 .918 .953 .858 .953H.294C.224 .953 .176 .907 .176 .851V.705C.084 .654 .024 .518 .024 .368Z"/>
           </clipPath></defs>
         </svg>
-        <button type="button" class="gallery-dial" data-gallery-dial aria-label="Turn the Kudos dial to browse images">
+        <button type="button" class="gallery-dial" data-gallery-dial aria-label="Next image. Scroll over the pod or use the arrow keys to browse.">
           <img class="gallery-dial-body" src="../assets/kudos-gallery-dial.webp" alt="" draggable="false">
           <img class="gallery-dial-wheel" src="../assets/kudos-gallery-dial.webp" alt="" draggable="false">
+          <span class="gallery-dial-hint" aria-hidden="true">
+            <svg viewBox="0 0 20 24" width="16" height="19" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="2" width="12" height="20" rx="6"/><path d="M10 6v5" stroke-linecap="round"/></svg>
+            <span class="dial-hint-mouse">Scroll here</span><span class="dial-hint-touch">Turn the dial</span>
+          </span>
         </button>
 
       </div>

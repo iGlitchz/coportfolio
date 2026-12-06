@@ -75,6 +75,7 @@
 .myspice .gallery-marks button::before { height: .65rem; width: 60%; border: 1px solid currentColor; background: none; }
 .myspice .gallery-marks button[aria-current='true']::before { background: linear-gradient(0deg, currentColor 53%, transparent 53%); }
 .myspice-gallery-board { padding: clamp(.75rem, 2vw, 2rem); background: linear-gradient(145deg, #26190f, #101010 64%); border-top: 1px solid #ed6b2277; }
+.myspice #prototype .showcase-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.45rem, 2vw, 1.5rem); }
 .myspice-gallery-board .image-preview img { transition: filter .3s; }
 .myspice-gallery-board .image-preview:hover img { filter: brightness(1.16); }
 
@@ -85,25 +86,37 @@
 .sleep-mask .gallery-marks button:nth-child(3n)::before { height: .32rem; }
 .sleep-mask .gallery-marks button[aria-current='true']::before { box-shadow: 0 0 10px #ff7549ad; }
 
-.study-buddy .project-carousel { --gallery-surface: #181226; --gallery-accent: #e2adff; --gallery-line: #b990d953; }
+.study-buddy .project-carousel { --gallery-surface: #181226; --gallery-accent: #e2adff; --gallery-line: #b990d953; border: 0; background: transparent; }
+.study-buddy .image-preview { cursor: pointer; }
 .study-buddy .gallery-track {
   --slide-width: 66cqw; --slide-gap: 1.15cqw;
+  border: 1px solid var(--gallery-line);
   background: radial-gradient(#ad83d44d .8px, transparent .8px) 0 0 / 12px 12px, linear-gradient(135deg, #241635, #18111f 65%);
 }
+.gallery-track.is-looping { scroll-snap-type: none; }
+.study-buddy .gallery-track.is-dragging .image-preview { cursor: grabbing; }
 .study-buddy .gallery-slide .image-preview { background: #100c1a; padding: .28rem; opacity: .45; transform: scale(.87); transition: opacity .35s ease, transform .35s ease; }
 .study-buddy .gallery-slide:is(.is-current, :focus-within) .image-preview { opacity: 1; transform: scale(1); }
 .study-buddy .gallery-slide .image-preview img { height: clamp(15rem, 39cqw, 37rem); padding: 0; }
 .study-buddy .gallery-slide .image-preview:hover { border-color: var(--gallery-accent); background: #231735; }
-.study-buddy .gallery-nav { max-width: 55rem; margin-inline: auto; padding-bottom: 0; border: 0; overflow: hidden; }
+.study-buddy .gallery-nav { position: relative; z-index: 1; max-width: 58rem; margin: clamp(-2.3rem, -3cqw, -1rem) auto 0; padding-block: 0; border: 0; }
 .study-buddy .gallery-nav > button { font-size: 1.4rem; }
 .study-buddy .gallery-position { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: .65rem; }
-.study-buddy .gallery-nav .gallery-dial { position: relative; display: block; width: min(100%, clamp(12rem, 35cqw, 24rem)); aspect-ratio: 760 / 726; margin-bottom: clamp(-6.9rem, -9cqw, -3.25rem); padding: 0; touch-action: none; cursor: grab; }
+.study-buddy .gallery-position output { padding: .48rem .65rem; border: 1px solid var(--gallery-line); background: var(--gallery-surface); }
+.study-buddy .gallery-nav .gallery-dial { position: relative; display: block; width: min(100%, clamp(16rem, 44cqw, 34rem)); aspect-ratio: 760 / 726; padding: 0; touch-action: none; cursor: grab; }
 .study-buddy .gallery-dial:hover { border-color: transparent; }
 .study-buddy .gallery-dial.is-turning { cursor: grabbing; }
+.study-buddy .gallery-dial:focus-visible { outline-offset: 3px; }
 .gallery-dial-clip { position: absolute; pointer-events: none; }
 .gallery-dial img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; user-select: none; pointer-events: none; }
 .gallery-dial-body { clip-path: url(#kudos-device-outline); }
 .gallery-dial-wheel { clip-path: ellipse(34.4% 35.9% at 36.4% 37.5%); transform: rotate(var(--dial-turn, 0deg)); transform-origin: 36.4% 37.5%; transition: transform .28s ease-out; }
+.gallery-dial-hint { position: absolute; left: 36.4%; top: 37.5%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: .38rem; color: #30231e; font: 700 clamp(.82rem, 2.8cqw, 1.05rem)/1.25 Arial, sans-serif; white-space: nowrap; pointer-events: none; }
+.dial-hint-touch { display: none; }
+@media (pointer: coarse) {
+  .dial-hint-mouse { display: none; }
+  .dial-hint-touch { display: inline; }
+}
 .gallery-dial.is-turning .gallery-dial-wheel { transition: none; }
 @media (prefers-reduced-motion: reduce) { .gallery-dial-wheel { transition: none; } }
 .study-buddy-gallery-board { padding: clamp(.55rem, 1.5vw, 1.25rem); background: #1c1325; border: 1px solid #a67bc24f; }

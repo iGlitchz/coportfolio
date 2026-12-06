@@ -19,6 +19,8 @@ function headScene(ctx) {
 
   return time => {
     ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+    ctx.save();
+    if (ctx.canvas.width === 640) ctx.translate(-140, -7);
     ctx.strokeStyle = '#555';
     ctx.stroke(silhouette);
     for (const [x, y, seed] of points) {
@@ -38,6 +40,7 @@ function headScene(ctx) {
     ctx.moveTo(503, 215);
     ctx.lineTo(566, 215);
     ctx.stroke();
+    ctx.restore();
   };
 }
 
@@ -114,3 +117,68 @@ reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches) for (const draw of visuals.values()) draw(0);
   syncMotion();
 });
+
+for (const demo of document.querySelectorAll('[data-rocking-demo]')) {
+  const bed = demo.querySelector('[data-rocking-bed]');
+  const render = bed.querySelector('img');
+  const minutes = demo.querySelector('[data-rocking-minutes]');
+  const status = demo.querySelector('[data-rocking-status]');
+  let progress = 0;
+  let direction = 1;
+  let drag;
+  let suppressClick = false;
+  let bounce;
+  bed.disabled = false;
+
+  function rock(amount) {
+    progress = Math.min(19, progress + amount);
+    minutes.textContent = String(33 - Math.floor(progress));
+  }
+
+  function announce() {
+    status.textContent = 'Example time to fall asleep: ' + minutes.textContent + ' minutes.';
+  }
+
+  bed.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    suppressClick = false;
+    bounce?.cancel();
+    drag = {id:event.pointerId, start:event.clientX, last:event.clientX, moved:false};
+    bed.setPointerCapture(event.pointerId);
+  });
+  bed.addEventListener('pointermove', event => {
+    if (event.pointerId !== drag?.id) return;
+    const offset = event.clientX - drag.start;
+    if (!drag.moved && Math.abs(offset) < 7) return;
+    drag.moved = true;
+    bed.classList.add('is-rocking');
+    bed.style.setProperty('--bed-tilt', Math.max(-8, Math.min(8, offset / 10)) + 'deg');
+    rock(Math.abs(event.clientX - drag.last) / 36);
+    drag.last = event.clientX;
+  });
+  function release(event) {
+    if (event.pointerId !== drag?.id) return;
+    suppressClick = drag.moved;
+    drag = undefined;
+    bed.classList.remove('is-rocking');
+    bed.style.removeProperty('--bed-tilt');
+    if (suppressClick) announce();
+  }
+  bed.addEventListener('pointerup', release);
+  bed.addEventListener('pointercancel', release);
+  bed.addEventListener('lostpointercapture', release);
+  bed.addEventListener('click', event => {
+    if (event.detail && suppressClick) return;
+    rock(2);
+    announce();
+    if (reducedMotion.matches) return;
+    direction *= -1;
+    bounce?.cancel();
+    bounce = render.animate([
+      {transform:'rotate(0deg)'},
+      {transform:'rotate(' + direction * 8 + 'deg)', offset:.30},
+      {transform:'rotate(' + direction * -4 + 'deg)', offset:.67},
+      {transform:'rotate(0deg)'},
+    ], {duration:620, easing:'ease-in-out'});
+  });
+}

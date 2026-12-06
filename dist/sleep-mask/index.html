@@ -10,12 +10,12 @@
   <link rel="stylesheet" href="../assets/showcase.css">
   <link rel="stylesheet" href="../assets/experience.css?v=2">
   <script src="../assets/experience.js?v=2" defer></script>
-  <link rel="stylesheet" href="../assets/refinements.css?v=4">
+  <link rel="stylesheet" href="../assets/refinements.css?v=5">
   <link rel="stylesheet" href="../assets/gallery.css?v=5">
   <script src="../assets/gallery.js?v=4" defer></script>
-  <link rel="stylesheet" href="../assets/soma-assembly.css?v=2">
-  <script src="../assets/soma-magnifier.js?v=2" defer></script>
-  <script src="../assets/soma.js" defer></script>
+  <link rel="stylesheet" href="../assets/soma-assembly.css?v=3">
+  <script src="../assets/soma-magnifier.js?v=3" defer></script>
+  <script src="../assets/soma.js?v=2" defer></script>
   <script src="../assets/image-viewer.js" defer></script>
 </head>
 <body class="showcase-page sleep-mask">
@@ -29,7 +29,8 @@
     <main class="showcase" id="content">
       <section class="showcase-hero revised-hero" aria-labelledby="project-title">
     <div class="showcase-lead"><p class="showcase-label">Sleep Over Matter</p>
-    <h1 id="project-title">SOMA</h1></div>
+    <h1 id="project-title">SOMA</h1>
+    <p class="showcase-summary">Designed around sleep research. Follow how your body settles into sleep and make the most of your rest.</p></div>
     <figure class="showcase-hero-art soma-turntable" data-turntable>
         <div class="turntable-stage"><img src="../assets/soma-turn/00.webp" alt="Isometric render of SOMA S1 showing the charcoal mask, amber status strip, and continuous textile strap" width="960" height="640" fetchpriority="high" draggable="false"></div>
         <figcaption>
@@ -38,8 +39,6 @@
           <button type="button" data-turn="1" aria-label="Rotate the mask right">→</button>
         </figcaption>
       </figure>
-    <div class="hero-after">
-    <p class="showcase-summary">A soft blackout sleep mask designed to play timed sound cues and follow how your body settles into sleep.</p></div>
   </section>
       <nav class="showcase-chapters" aria-label="SOMA chapters">
         <a class="chapter-identity" href="../about/index.html">Carlos Ocasio</a>
@@ -53,6 +52,7 @@
 
         <h2 id="design-title">The SOMA sleep mask</h2>
         <p>How well we sleep shapes how we show up the next day. I designed SOMA to bring recent sleep research into one soft wearable.</p>
+        <p>A soft, light-blocking wrap sets the conditions for rest. Speakers at the temples are designed to play sound cues as you drift off, while contacts at the brow and a motion sensor follow the transition into sleep.</p>
 
 
       </div>
@@ -65,7 +65,6 @@
 
 
     </div>
-    <p class="full-section-note">A soft, light-blocking wrap sets the conditions for rest. Speakers at the temples are designed to play sound cues as you drift off, while contacts at the brow and a motion sensor follow the transition into sleep.</p>
 
 
 
@@ -124,36 +123,49 @@
       </article>
       <article class="sequence-article" id="vestibular" aria-labelledby="vestibular-heading">
         <h3 id="vestibular-heading">Why do your eyes move when you sense motion?</h3>
-        <div class="study-first is-split">
-          <p>MIT Media Lab built a wearable that stimulates the inner ear’s balance system to create a feeling of movement in virtual reality. Other labs showed that stimulating this system can also trigger a small, reflexive eye movement.</p>
-          <figure class="soma-diagram">
+        <div class="study-feature">
+          <div class="study-feature-copy">
+            <p>MIT Media Lab built a wearable that stimulates the inner ear’s balance system to create a feeling of movement in virtual reality. Other labs showed that stimulating this system can also trigger a small, reflexive eye movement.</p>
+            <p>Our eyes can also drift slowly as we naturally fall asleep. SOMA’s contacts near the outer corners of the eyes are designed to pick up those movements as a clue that someone is drifting off. Whether a stimulation-triggered reflex could help someone fall asleep sooner is an open question.</p>
+            <ul class="related">
+              <li><a href="https://www.media.mit.edu/publications/adding-proprioceptive-feedback-to-virtual-reality-experiences-using-galvanic-vestibular-stimulation/" target="_blank" rel="noopener">MIT’s motion wearable<span class="sr-only"> (opens in a new tab)</span></a></li>
+              <li><a href="https://pubmed.ncbi.nlm.nih.gov/12541151/" target="_blank" rel="noopener">Eye reflex study<span class="sr-only"> (opens in a new tab)</span></a></li>
+              <li><a href="https://pubmed.ncbi.nlm.nih.gov/15339259/" target="_blank" rel="noopener">Eye movement at sleep onset<span class="sr-only"> (opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+          <figure class="soma-diagram head-study-diagram">
             <div class="diagram-stage">
-              <canvas width="960" height="420" data-points="head" aria-hidden="true"></canvas>
+              <canvas width="640" height="400" data-points="head" aria-hidden="true"></canvas>
               <span class="diagram-marker">Inner-ear balance system</span>
             </div>
             <figcaption>Concept illustration of where the body senses motion.</figcaption>
           </figure>
         </div>
-        <p class="study-application">Our eyes can also drift slowly as we naturally fall asleep. SOMA’s contacts near the outer corners of the eyes are designed to pick up those movements as a clue that someone is drifting off. Whether a stimulation-triggered reflex could help someone fall asleep sooner is an open question.</p>
-        <ul class="related">
-          <li><a href="https://www.media.mit.edu/publications/adding-proprioceptive-feedback-to-virtual-reality-experiences-using-galvanic-vestibular-stimulation/" target="_blank" rel="noopener">MIT’s motion wearable<span class="sr-only"> (opens in a new tab)</span></a></li>
-          <li><a href="https://pubmed.ncbi.nlm.nih.gov/12541151/" target="_blank" rel="noopener">Eye reflex study<span class="sr-only"> (opens in a new tab)</span></a></li>
-          <li><a href="https://pubmed.ncbi.nlm.nih.gov/15339259/" target="_blank" rel="noopener">Eye movement at sleep onset<span class="sr-only"> (opens in a new tab)</span></a></li>
-        </ul>
       </article>
       <article class="sequence-article" id="research" aria-labelledby="research-heading">
         <h3 id="research-heading">Can gentle rocking help you fall asleep?</h3>
-        <div class="study-first is-split">
-          <p>In a lab study with 18 people, a bed that rocked gently from side to side helped participants reach non-REM sleep sooner. They also spent more time in deep sleep and woke less often than on the still bed.</p>
-          <figure class="soma-diagram rocking-diagram">
-            <div class="rocking-bed" aria-hidden="true"><span>←</span><div class="rocking-mattress"><div></div></div><span>→</span></div>
-            <figcaption>Gentle side-to-side motion of the study bed.</figcaption>
+        <div class="study-feature">
+          <div class="study-feature-copy">
+            <p>In a lab study with 18 people, a bed that rocked gently from side to side helped participants reach non-REM sleep sooner. They also spent more time in deep sleep and woke less often than on the still bed.</p>
+            <p>Stimulation can create a feeling of motion while the body stays still. For SOMA, I’d explore which gentle movement patterns people find restful and measure how long they take to fall asleep. This would be a separate prototype to test whether a wearable can reproduce the effect.</p>
+            <ul class="related">
+              <li><a href="https://pubmed.ncbi.nlm.nih.gov/30686735/?dopt=Abstract" target="_blank" rel="noopener">Read the rocking-bed study<span class="sr-only"> (opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+          <figure class="soma-diagram rocking-diagram" data-rocking-demo>
+            <button class="rocking-bed" type="button" data-rocking-bed aria-describedby="rocking-instruction" disabled>
+              <img src="../assets/soma-rocking-bed.webp" alt="" width="720" height="960" loading="lazy" decoding="async" draggable="false">
+              <span class="rocking-action"><span aria-hidden="true">↔</span> Rock the bed</span>
+            </button>
+            <p id="rocking-instruction">Drag side to side or tap the bed.</p>
+            <figcaption class="rocking-result">
+              <span>Time to fall asleep</span>
+              <span class="rocking-minutes"><span data-rocking-minutes>33</span> <small>minutes</small></span>
+              <span class="rocking-example">Illustrative timer</span>
+              <span class="sr-only" data-rocking-status aria-live="polite"></span>
+            </figcaption>
           </figure>
         </div>
-        <p class="study-application">Stimulation can create a feeling of motion while the body stays still. For SOMA, I’d explore which gentle movement patterns people find restful and measure how long they take to fall asleep. This would be a separate prototype to test whether a wearable can reproduce the effect.</p>
-        <ul class="related">
-          <li><a href="https://pubmed.ncbi.nlm.nih.gov/30686735/?dopt=Abstract" target="_blank" rel="noopener">Read the rocking-bed study<span class="sr-only"> (opens in a new tab)</span></a></li>
-        </ul>
       </article>
       <article class="sequence-article" id="experiments" aria-labelledby="experiments-heading">
         <h3 id="experiments-heading">Components</h3>
@@ -211,7 +223,7 @@
         <button type="button" class="image-preview" data-image-preview="../assets/soma-s1-exploded-front.webp" aria-haspopup="dialog" aria-label="Expand image · Exploded front view of the SOMA shell, liner, electrodes and wiring">
           <img src="../assets/soma-s1-exploded-front.webp" alt="Exploded front view of the SOMA shell, liner, electrodes and wiring" width="3200" height="2400" loading="lazy" decoding="async">
         </button>
-        <svg class="assembly-leaders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M22 63 H25 L46.4 58.9" vector-effect="non-scaling-stroke"/><path d="M22 84 H25 L44.3 82.8" vector-effect="non-scaling-stroke"/><path d="M76 46 H72 L68.3 47.3" vector-effect="non-scaling-stroke"/><path d="M76 33 H72 L49.5 29.5" vector-effect="non-scaling-stroke"/><path d="M76 59 H72 L48.5 42.6" vector-effect="non-scaling-stroke"/><path d="M22 12 H25 L36.3 13.1" vector-effect="non-scaling-stroke"/><path d="M76 22 H72 L62.9 19.7" vector-effect="non-scaling-stroke"/><path d="M76 10 H72 L48.4 17.7" vector-effect="non-scaling-stroke"/><path d="M22 32 H25 L40 20.9" vector-effect="non-scaling-stroke"/></svg>
+        <svg class="assembly-leaders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M22 63 H25 L46.4 58.9" vector-effect="non-scaling-stroke"/><path d="M22 84 H25 L44.3 82.8" vector-effect="non-scaling-stroke"/><path d="M76 46 H72 L68.3 47.3" vector-effect="non-scaling-stroke"/><path d="M76 33 H72 L49.5 29.5" vector-effect="non-scaling-stroke"/><path d="M76 59 H72 L48.5 42.6" vector-effect="non-scaling-stroke"/><path d="M22 12 H25 L36.3 13.1" vector-effect="non-scaling-stroke"/><path d="M76 22 H72 L62.9 19.7" vector-effect="non-scaling-stroke"/><path d="M76 10 H72 L48.4 17.7" vector-effect="non-scaling-stroke"/><path d="M22 32 H25 L33.75 19.52" vector-effect="non-scaling-stroke"/></svg>
         <span class="assembly-anchor" style="--pin-x:46.4%;--pin-y:58.9%" aria-hidden="true"></span><span class="assembly-pin is-left" style="--pin-y:63%" aria-hidden="true"><b>1</b>Outer textile shell</span>
         <span class="assembly-anchor" style="--pin-x:44.3%;--pin-y:82.8%" aria-hidden="true"></span><span class="assembly-pin is-left" style="--pin-y:84%" aria-hidden="true"><b>2</b>Stitched face panel</span>
         <span class="assembly-anchor" style="--pin-x:68.3%;--pin-y:47.3%" aria-hidden="true"></span><span class="assembly-pin is-right" style="--pin-y:46%" aria-hidden="true"><b>3</b>Blackout layer</span>
@@ -220,7 +232,8 @@
         <span class="assembly-anchor" style="--pin-x:36.3%;--pin-y:13.1%" aria-hidden="true"></span><span class="assembly-pin is-left" style="--pin-y:12%" aria-hidden="true"><b>6</b>EEG sensors</span>
         <span class="assembly-anchor" style="--pin-x:62.9%;--pin-y:19.7%" aria-hidden="true"></span><span class="assembly-pin is-right" style="--pin-y:22%" aria-hidden="true"><b>7</b>EOG sensors</span>
         <span class="assembly-anchor" style="--pin-x:48.4%;--pin-y:17.7%" aria-hidden="true"></span><span class="assembly-pin is-right" style="--pin-y:10%" aria-hidden="true"><b>8</b>Brow wiring</span>
-        <span class="assembly-anchor" style="--pin-x:40%;--pin-y:20.9%" aria-hidden="true"></span><span class="assembly-pin is-left" style="--pin-y:32%" aria-hidden="true"><b>9</b>Temple leads</span>
+        <span class="assembly-anchor" style="--pin-x:33.75%;--pin-y:19.52%" aria-hidden="true"></span><span class="assembly-pin is-left" style="--pin-y:32%" aria-hidden="true"><b>9</b>Temple leads</span>
+        <button class="assembly-loupe" type="button" aria-pressed="false" aria-label="Pick up the front-view magnifier. Drag or use the arrow keys to move it." hidden><span aria-hidden="true" class="assembly-loupe-icon"></span><span>Click and drag<br>to pick up</span></button>
       </figure>
       <div class="assembly-labels">
         <h4>Front view</h4><p>Textile layers, contacts, and sensor wiring</p>
@@ -243,6 +256,7 @@
         <span class="assembly-anchor" style="--pin-x:80.2%;--pin-y:58%" aria-hidden="true"></span><span class="assembly-pin is-right" style="--pin-y:68%" aria-hidden="true"><b>17</b>Hook patch</span>
         <span class="assembly-anchor" style="--pin-x:79.4%;--pin-y:57.3%" aria-hidden="true"></span><span class="assembly-pin is-right" style="--pin-y:82%" aria-hidden="true"><b>18</b>Peel tab</span>
         <span class="assembly-anchor" style="--pin-x:29.2%;--pin-y:31%" aria-hidden="true"></span><span class="assembly-pin is-left" style="--pin-y:34%" aria-hidden="true"><b>19</b>Flexible spine</span>
+        <button class="assembly-loupe" type="button" aria-pressed="false" aria-label="Pick up the side-view magnifier. Drag or use the arrow keys to move it." hidden><span aria-hidden="true" class="assembly-loupe-icon"></span><span>Click and drag<br>to pick up</span></button>
       </figure>
       <div class="assembly-labels">
         <h4>Side view</h4><p>Electronics, power, and head strap</p>

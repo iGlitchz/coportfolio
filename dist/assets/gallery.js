@@ -3,20 +3,39 @@ const galleryMotion = matchMedia('(prefers-reduced-motion: reduce)');
 for (const gallery of document.querySelectorAll('[data-carousel]')) {
   const track = gallery.querySelector('[data-gallery-track]');
   const momentum = gallery.hasAttribute('data-gallery-momentum');
-  const slides = [...track.querySelectorAll('[data-gallery-slide]')];
+  const originals = [...track.querySelectorAll('[data-gallery-slide]')];
   const navigation = gallery.querySelector('.gallery-nav');
   const marks = [...navigation.querySelectorAll('[data-gallery-index]')];
   const [previous, next] = navigation.querySelectorAll('[data-gallery-step]');
   const count = navigation.querySelector('[data-gallery-count]');
-  const last = slides.length - 1;
-  const formattedTotal = String(slides.length).padStart(2, '0');
   const dial = navigation.querySelector('[data-gallery-dial]');
+  const total = originals.length;
+  const padding = dial && total > 1 ? 2 : 0;
+  if (padding) {
+    // Duplicate both ends so the neighboring thumbnails also match during a wrap.
+    const cloneSlide = index => {
+      const clone = originals[index].cloneNode(true);
+      clone.removeAttribute('data-gallery-slide');
+      clone.setAttribute('aria-hidden', 'true');
+      clone.dataset.galleryClone = index;
+      clone.querySelector('button').tabIndex = -1;
+      return clone;
+    };
+    track.prepend(...[total - 2, total - 1].map(cloneSlide));
+    track.append(...[0, 1].map(cloneSlide));
+  }
+  const slides = [...track.children];
+  const last = slides.length - 1;
+  const lastOriginal = padding + total - 1;
+  const formattedTotal = String(total).padStart(2, '0');
   let current = -1;
   let requested = null;
   let scrollFrame = 0;
   let drag = null;
   let ignoreClick = false;
   let coastFrame = 0;
+  let loopFrame = 0;
+  let pendingSteps = 0;
   let slidePositions = [];
 
   function measure() {
@@ -41,18 +60,83 @@ for (const gallery of document.querySelectorAll('[data-carousel]')) {
     return closest;
   }
 
+  function originalPosition(index) {
+    if (index < padding) return index + total;
+    if (index > lastOriginal) return index - total;
+    return index;
+  }
+
+  function highlight(index, active) {
+    slides[index].classList.toggle('is-current', active);
+    if (padding) {
+      slides[index - total]?.classList.toggle('is-current', active);
+      slides[index + total]?.classList.toggle('is-current', active);
+    }
+  }
+
   function update(index) {
+    index = originalPosition(index);
     if (index === current) return;
     if (current >= 0) {
-      slides[current].classList.remove('is-current');
-      marks[current]?.removeAttribute('aria-current');
+      highlight(current, false);
+      marks[current - padding]?.removeAttribute('aria-current');
     }
     current = index;
-    slides[current].classList.add('is-current');
-    marks[current]?.setAttribute('aria-current', 'true');
-    count.textContent = String(current + 1).padStart(2, '0') + ' / ' + formattedTotal;
-    previous.setAttribute('aria-disabled', String(current === 0));
-    next.setAttribute('aria-disabled', String(current === last));
+    highlight(current, true);
+    marks[current - padding]?.setAttribute('aria-current', 'true');
+    count.textContent = String(current - padding + 1).padStart(2, '0') + ' / ' + formattedTotal;
+    if (!padding) {
+      previous.setAttribute('aria-disabled', String(current === 0));
+      next.setAttribute('aria-disabled', String(current === last));
+    }
+  }
+
+  function settleLoop(index = nearestSlide()) {
+    const original = originalPosition(index);
+    if (original !== index) track.scrollTo({ left: position(original), behavior: 'instant' });
+    update(original);
+    return original;
+  }
+
+  function stopLoop() {
+    cancelAnimationFrame(loopFrame);
+    loopFrame = 0;
+    pendingSteps = 0;
+    track.classList.remove('is-looping');
+  }
+
+  function advanceLoop() {
+    if (loopFrame || !pendingSteps) return;
+    const direction = Math.sign(pendingSteps);
+    pendingSteps -= direction;
+    requested = null;
+    track.classList.add('is-looping');
+    const end = settleLoop() + direction;
+    const start = track.scrollLeft;
+    const distance = position(end) - start;
+    const started = performance.now();
+    function tick(time) {
+      const progress = galleryMotion.matches ? 1 : Math.min(1, Math.max(0, (time - started) / 185));
+      const eased = progress * (2 - progress);
+      track.scrollLeft = start + distance * eased;
+      if (progress < 1) {
+        loopFrame = requestAnimationFrame(tick);
+        return;
+      }
+      loopFrame = 0;
+      settleLoop(end);
+      if (pendingSteps) advanceLoop();
+      else track.classList.remove('is-looping');
+    }
+    loopFrame = requestAnimationFrame(tick);
+  }
+
+  function queueSteps(steps) {
+    const previousQueue = pendingSteps;
+    pendingSteps = Math.max(-3, Math.min(3, pendingSteps + steps));
+    const accepted = pendingSteps - previousQueue;
+    advanceLoop();
+    return accepted;
   }
 
   function go(index) {
@@ -60,7 +144,7 @@ for (const gallery of document.querySelectorAll('[data-carousel]')) {
     requested = Math.max(0, Math.min(last, index));
     const left = position(requested);
     if (Math.abs(track.scrollLeft - left) < 2) {
-      update(requested);
+      settleLoop(requested);
       requested = null;
       return;
     }
@@ -75,13 +159,22 @@ for (const gallery of document.querySelectorAll('[data-carousel]')) {
       if (requested !== null && Math.abs(track.scrollLeft - position(requested)) < 2) requested = null;
     });
   }, { passive: true });
-  track.addEventListener('wheel', () => { requested = null; stopCoasting(); }, { passive: true });
+  track.addEventListener('wheel', () => {
+    requested = null;
+    stopCoasting();
+    if (padding) stopLoop();
+  }, { passive: true });
+  if (padding) track.addEventListener('scrollend', () => {
+    if (!loopFrame && !drag?.active) settleLoop();
+  });
 
   navigation.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button || button === dial) return;
     const index = button.dataset.galleryIndex;
-    go(index === undefined ? (requested ?? current) + Number(button.dataset.galleryStep) : Number(index));
+    const direction = Number(button.dataset.galleryStep);
+    if (padding && index === undefined) queueSteps(direction);
+    else go(index === undefined ? (requested ?? current) + direction : Number(index) + padding);
   });
   if (dial) {
     let wheelDistance = 0;
@@ -96,8 +189,8 @@ for (const gallery of document.querySelectorAll('[data-carousel]')) {
       dial.style.setProperty('--dial-turn', turn + 'rad');
     };
     const step = (direction, spin = true) => {
-      if (spin) rotateBy(direction * radiansPerImage);
-      go(((requested ?? current) + direction % slides.length + slides.length) % slides.length);
+      const accepted = queueSteps(direction);
+      if (spin) rotateBy(accepted * radiansPerImage);
     };
     const pointerAngle = event => {
       const bounds = dial.getBoundingClientRect();
@@ -105,10 +198,14 @@ for (const gallery of document.querySelectorAll('[data-carousel]')) {
     };
     dial.addEventListener('wheel', event => {
       event.preventDefault();
-      wheelDistance += (event.deltaY || event.deltaX) * (event.deltaMode === 1 ? 16 : 1);
-      if (Math.abs(wheelDistance) < 48) return;
-      step(Math.sign(wheelDistance));
-      wheelDistance = 0;
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 96 : 1;
+      const delta = (event.deltaY || event.deltaX) * unit;
+      if (Math.sign(delta) !== Math.sign(wheelDistance)) wheelDistance = 0;
+      wheelDistance += delta;
+      const steps = Math.trunc(wheelDistance / 64);
+      if (!steps) return;
+      wheelDistance -= steps * 64;
+      step(steps);
     }, { passive: false });
     dial.addEventListener('pointerdown', event => {
       if (!event.isPrimary || event.button !== 0) return;
@@ -151,10 +248,16 @@ for (const gallery of document.querySelectorAll('[data-carousel]')) {
   }
   track.addEventListener('keydown', event => {
     if (event.target !== track) return;
-    const index = { Home: 0, End: last, ArrowLeft: (requested ?? current) - 1, ArrowRight: (requested ?? current) + 1 }[event.key];
-    if (index === undefined) return;
+    const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    const edge = { Home: padding, End: lastOriginal }[event.key];
+    if (edge === undefined && direction === undefined) return;
     event.preventDefault();
-    go(index);
+    if (padding && direction) queueSteps(direction);
+    else if (padding) {
+      stopLoop();
+      track.scrollTo({ left: position(edge), behavior: 'instant' });
+      update(edge);
+    } else go(edge ?? (requested ?? current) + direction);
   });
 
   track.addEventListener('pointerdown', event => {
@@ -162,6 +265,7 @@ for (const gallery of document.querySelectorAll('[data-carousel]')) {
     ignoreClick = false;
     if (!event.isPrimary || event.button !== 0 || event.pointerType !== 'mouse') return;
     stopCoasting();
+    if (padding) stopLoop();
     if (momentum) {
       event.preventDefault();
       track.focus({ preventScroll: true });
@@ -225,10 +329,25 @@ for (const gallery of document.querySelectorAll('[data-carousel]')) {
   track.addEventListener('dragstart', event => event.preventDefault());
   track.addEventListener('click', event => {
     if (ignoreClick && event.detail !== 0) event.preventDefault();
+    const preview = event.target.closest('[data-gallery-clone] [data-image-preview]');
+    if (!preview || event.defaultPrevented) return;
+    event.preventDefault();
+    stopLoop();
+    const index = Number(preview.closest('[data-gallery-clone]').dataset.galleryClone) + padding;
+    track.scrollTo({ left: position(index), behavior: 'instant' });
+    update(index);
+    slides[index].querySelector('[data-image-preview]').click();
   }, { capture: true });
 
   measure();
+  if (padding) track.scrollTo({ left: position(padding), behavior: 'instant' });
   update(nearestSlide());
-  new ResizeObserver(() => { measure(); update(nearestSlide()); }).observe(track);
+  new ResizeObserver(() => {
+    measure();
+    if (padding) {
+      stopLoop();
+      track.scrollTo({ left: position(current), behavior: 'instant' });
+    } else update(nearestSlide());
+  }).observe(track);
   navigation.hidden = false;
 }

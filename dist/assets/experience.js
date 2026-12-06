@@ -105,9 +105,11 @@ if (focusGame) {
   const petCaption = focusGame.querySelector('figcaption');
   const status = focusGame.querySelector('[data-mine-status]');
   const soundToggle = focusGame.querySelector('[data-sound-game]');
-  const whimper = new Audio('../assets/kudos-whimper.mp3');
-  whimper.preload = 'none';
-  whimper.volume = .52;
+  const soundAssets = ['../assets/kudos-sniffle.mp3', '../assets/kudos-whimper.mp3'];
+  let audioContext;
+  let clips;
+  let voice;
+  let soundTimer = 0;
   const side = 5;
   const total = side ** 2;
   let mines = new Set();
@@ -133,20 +135,65 @@ if (focusGame) {
     [pet.alt, petCaption.textContent] = sprites[name];
     focusGame.classList.toggle('is-crying', name === 'cry');
   }
+
+  function prepareSound() {
+    if (!sound || !window.AudioContext) return;
+    if (!audioContext) {
+      audioContext = new AudioContext();
+      Promise.all(soundAssets.map(async path => {
+        const response = await fetch(path);
+        if (!response.ok) throw new Error('Companion audio unavailable');
+        return audioContext.decodeAudioData(await response.arrayBuffer());
+      })).then(buffers => { clips = buffers; }, () => { clips = []; });
+    }
+    if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+  }
+
+  function scheduleSound(first = false) {
+    if (!sound || !audioContext || clips?.length === 0 || interactionCount < 2 || soundTimer || document.hidden) return;
+    const intensity = Math.min(interactionCount - 2, 3);
+    const delay = first ? 900 + Math.random() * 800 : 4300 - intensity * 800 + Math.random() * 1800;
+    soundTimer = setTimeout(() => {
+      soundTimer = 0;
+      if (clips?.length && audioContext.state === 'running' && !voice) {
+        const level = Math.min(interactionCount - 2, 3);
+        const source = audioContext.createBufferSource();
+        const gain = audioContext.createGain();
+        source.buffer = level > 0 && Math.random() < level * .2 ? clips[1] : clips[0];
+        source.playbackRate.value = .93 + Math.random() * .14;
+        gain.gain.value = .32 + level * .07;
+        source.connect(gain).connect(audioContext.destination);
+        voice = source;
+        source.onended = () => {
+          source.disconnect();
+          gain.disconnect();
+          if (voice === source) voice = null;
+        };
+        source.start();
+      }
+      scheduleSound();
+    }, delay);
+  }
+
+  function stopSound() {
+    clearTimeout(soundTimer);
+    soundTimer = 0;
+    voice?.stop();
+    voice = null;
+  }
+
   function react() {
     const expressions = ['serious', 'sad', 'watery', 'teary', 'cry'];
     interactionCount++;
     mood(expressions[Math.min(interactionCount, expressions.length) - 1]);
-    if (sound && (interactionCount === 3 || interactionCount === 5) && whimper.paused) {
-      whimper.currentTime = 0;
-      whimper.play().catch(() => {});
-    }
+    prepareSound();
+    scheduleSound(true);
   }
   function returnToFocus() {
     clearTimeout(exitTimer);
     exitTimer = 0;
     interactionCount = 0;
-    whimper.pause();
+    stopSound();
     mood('happy');
   }
   function cellIcon(name) {
@@ -263,9 +310,16 @@ if (focusGame) {
     } else if (!exitTimer) exitTimer = setTimeout(() => { exitTimer = 0; returnToFocus(); }, 240);
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', returnToFocus);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopSound();
+    else scheduleSound(true);
+  });
   soundToggle.addEventListener('click', () => {
     sound = !sound;
-    if (!sound) whimper.pause();
+    if (sound) {
+      prepareSound();
+      scheduleSound(true);
+    } else stopSound();
     soundToggle.textContent = sound ? 'Sound on' : 'Sound off';
     soundToggle.setAttribute('aria-pressed', String(sound));
   });
