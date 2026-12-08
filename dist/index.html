@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#000000">
   <title>Carlos Ocasio Portfolio</title>
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="stylesheet" href="assets/site.css?v=2">
+  <link rel="stylesheet" href="assets/site.css?v=3">
 
-  <link rel="stylesheet" href="assets/refinements.css?v=5">
+  <link rel="stylesheet" href="assets/refinements.css?v=6">
 
 </head>
 <body class="portfolio-index">
@@ -17,22 +17,42 @@
   <div class="frame">
 
     <main class="home" id="content">
-      <div class="home-byline"><a class="home-name" href="about/index.html">Carlos Ocasio</a><span>Product Designer</span></div>
-      <h1>I explore how <a class="tagline-highlight tagline-software" href="https://carlosocasioworks.netlify.app/" target="_blank" rel="noopener" aria-describedby="software-link-help">digital software<span class="tagline-callout" aria-hidden="true">Explore software portfolio <span>↗</span></span></a> can reshape the way we experience <a class="tagline-highlight tagline-hardware" href="#selected-work">physical products</a>.</h1>
+      <div class="home-intro">
+        <div class="home-byline"><a class="home-name" href="about/index.html">Carlos Ocasio</a><span>Product Designer</span></div>
+        <h1>I explore how <a class="tagline-highlight tagline-software" href="https://carlosocasioworks.netlify.app/" target="_blank" rel="noopener" aria-describedby="software-link-help">digital software<span class="tagline-callout" aria-hidden="true">Explore software portfolio <span>↗</span></span></a> can reshape the way we experience <a class="tagline-highlight tagline-hardware" href="#selected-work">physical products</a>.</h1>
+      </div>
       <span id="software-link-help" hidden>Opens the software portfolio in a new tab.</span>
       <nav class="project-list" id="selected-work" aria-label="Selected work" tabindex="-1">
-        <a class="project-tile myspice" href="myspice/index.html" aria-labelledby="myspice-title">
-          <span class="tile-art"><img src="assets/myspice-kitchen.webp" alt="Satin-silver MySpice concept on a kitchen counter" decoding="async"></span>
+        <a class="project-tile myspice" href="myspice/index.html" aria-labelledby="myspice-title" aria-describedby="myspice-summary">
+          <span class="tile-stage">
+            <span class="tile-art">
+              <img src="assets/myspice-kitchen.webp" alt="Satin-silver MySpice concept on a kitchen counter" decoding="async">
+              <img class="tile-alt" src="assets/myspice-render-collector-detail.webp" alt="" decoding="async">
+            </span>
+            <span class="tile-summary" id="myspice-summary">A wall-mounted spice dispenser that simplifies cooking.</span>
+          </span>
           <h2 class="tile-name" id="myspice-title">MySpice</h2>
           <span class="tile-category">Kitchen appliance</span>
         </a>
-        <a class="project-tile sleep-mask" href="sleep-mask/index.html" aria-labelledby="sleep-mask-title">
-          <span class="tile-art"><img src="assets/soma-s1-isometric.webp" alt="Isometric render of SOMA S1 showing the charcoal mask, amber status strip, and continuous textile strap" decoding="async"></span>
+        <a class="project-tile sleep-mask" href="sleep-mask/index.html" aria-labelledby="sleep-mask-title" aria-describedby="soma-summary">
+          <span class="tile-stage">
+            <span class="tile-art">
+              <img src="assets/soma-s1-isometric.webp" alt="Isometric render of SOMA S1 showing the charcoal mask, amber status strip, and continuous textile strap" decoding="async">
+              <img class="tile-alt" src="assets/soma-s1-bedside.webp" alt="" decoding="async">
+            </span>
+            <span class="tile-summary" id="soma-summary">A research-led sleep mask designed for longer, deeper rest.</span>
+          </span>
           <h2 class="tile-name" id="sleep-mask-title">SOMA</h2>
           <span class="tile-category">Experimental sleep mask</span>
         </a>
-        <a class="project-tile study-buddy" href="study-buddy/index.html" aria-labelledby="study-buddy-title">
-          <span class="tile-art"><img src="assets/study-system-cutout.webp" alt="A Kudos pod and tiger figurine stacked on a face-down phone beside a laptop" decoding="async"></span>
+        <a class="project-tile study-buddy" href="study-buddy/index.html" aria-labelledby="study-buddy-title" aria-describedby="kudos-summary">
+          <span class="tile-stage">
+            <span class="tile-art">
+              <img src="assets/study-system-cutout.webp" alt="A Kudos pod and tiger figurine stacked on a face-down phone beside a laptop" decoding="async">
+              <img class="tile-alt" src="assets/kudos-gallery-front-figurine.webp" alt="" decoding="async">
+            </span>
+            <span class="tile-summary" id="kudos-summary">A playful focus tool that rewards distraction-free study.</span>
+          </span>
           <h2 class="tile-name" id="study-buddy-title">Kudos</h2>
           <span class="tile-category">Learning companion</span>
         </a>
