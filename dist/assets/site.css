@@ -210,36 +210,47 @@ html:has(.image-viewer[open]) { overflow: hidden; }
   text-shadow: 0 0 .5em color-mix(in srgb, currentColor 30%, transparent);
 }
 
-.tagline-software { --accent: var(--home-software); color: var(--accent); }
+.tagline-software {
+  --accent: var(--home-software);
+  display: inline-block;
+  padding-block-start: 2.55rem;
+  color: var(--accent);
+}
 .tagline-hardware { --accent: var(--home-hardware); color: var(--accent); }
 
 .tagline-callout {
   position: absolute;
   z-index: 2;
-  inset: auto auto calc(100% + .32rem) 0;
-  display: flex;
-  align-items: center;
-  gap: .55rem;
-  padding: .55rem .7rem;
+  inset-block-start: .27rem;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  padding: .2rem .5rem;
   border: 1px solid #5e718a;
   background: #101823;
   color: var(--home-software);
-  box-shadow: 0 .35rem 1.35rem #0008;
-  font: 600 .875rem/1.25 Arial, sans-serif;
+  box-shadow: 0 .2rem .9rem #0008;
+  font: 600 .8rem/1.1 Arial, sans-serif;
   letter-spacing: normal;
+  text-decoration: none;
   text-shadow: none;
   white-space: nowrap;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(.32rem);
-  transition: opacity .2s ease, transform .24s ease, visibility .24s;
 }
 
-.tagline-callout::after { content: ''; position: absolute; inset: 100% 0 auto; height: .4rem; }
-.tagline-software:is(:hover, :focus-visible) .tagline-callout {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
+.tagline-callout svg {
+  position: absolute;
+  inset-block-start: calc(100% - .1rem);
+  inset-inline-start: 50%;
+  width: .72rem;
+  height: .72rem;
+  translate: -50% 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tagline-callout { animation: software-callout-bob 2.3s ease-in-out 2; }
+}
+
+@keyframes software-callout-bob {
+  50% { transform: translateY(-.2rem); }
 }
 
 .project-list {
@@ -304,7 +315,7 @@ html:has(.image-viewer[open]) { overflow: hidden; }
   animation: var(--tile-pulse, none);
 }
 
-.home .tile-art { max-height: 35svh; }
+.home .tile-art { max-height: 34.5svh; }
 .tile-stage .tile-art > img:first-child { transition: opacity .38s ease, transform .38s ease; }
 
 .tile-stage .tile-art .tile-alt {
@@ -582,9 +593,10 @@ figcaption { color: var(--muted); margin-top: .7rem; }
 }
 
 @media (max-width: 320px) {
+  .home { padding-block: 1rem .85rem; }
   .home .home-byline { --byline-size: 1.1rem; column-gap: .6rem; }
   .home h1 { font-size: clamp(1.75rem, 10vw, 2rem); }
-  .home .project-list { gap: .55rem; }
+  .home .project-list { gap: .4rem; margin-top: .93rem; }
   .home .project-tile { grid-template-columns: minmax(0, 5.7rem) minmax(0, 1fr); column-gap: .7rem; }
 }
 
