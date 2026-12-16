@@ -218,6 +218,43 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 }
 .tagline-hardware { --accent: var(--home-hardware); color: var(--accent); }
 
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .tagline-software.software-outline-ready { text-decoration: none; }
+
+  .software-outline-ready::before {
+    --stroke: .035em;
+    --side-padding: .12em;
+    --underline: calc(100% - 2 * var(--side-padding));
+    --draw-from: center bottom, right bottom, right top, left top;
+    --erase-from: center bottom, right top, left top, left bottom;
+    content: '';
+    position: absolute;
+    inset: auto calc(-1 * var(--side-padding)) -.15em;
+    height: 1.34em;
+    pointer-events: none;
+    background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor),
+      linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: var(--draw-from);
+    background-size: var(--underline) var(--stroke), 0 0, 0 0, 0 0;
+    animation: software-outline 5s linear 4s infinite;
+  }
+
+  @keyframes software-outline {
+    0%, 23% { background-position: var(--draw-from); }
+    63%, 100% { background-position: var(--erase-from); }
+
+    /* Trace the bottom, right, top, and left edges, then erase in the same direction. */
+    0%, 86%, 100% { background-size: var(--underline) var(--stroke), var(--stroke) 0%, 0% var(--stroke), var(--stroke) 0%; }
+    4%, 82% { background-size: 100% var(--stroke), var(--stroke) 0%, 0% var(--stroke), var(--stroke) 0%; }
+    9% { background-size: 100% var(--stroke), var(--stroke) 100%, 0% var(--stroke), var(--stroke) 0%; }
+    18% { background-size: 100% var(--stroke), var(--stroke) 100%, 100% var(--stroke), var(--stroke) 0%; }
+    23%, 63% { background-size: 100% var(--stroke), var(--stroke) 100%, 100% var(--stroke), var(--stroke) 100%; }
+    68% { background-size: 100% var(--stroke), var(--stroke) 0%, 100% var(--stroke), var(--stroke) 100%; }
+    77% { background-size: 100% var(--stroke), var(--stroke) 0%, 0% var(--stroke), var(--stroke) 100%; }
+  }
+}
+
 .tagline-callout {
   position: absolute;
   z-index: 2;
